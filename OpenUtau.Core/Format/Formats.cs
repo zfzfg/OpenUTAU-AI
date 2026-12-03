@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System;
 using System.IO;
 using System.Linq;
 using OpenUtau.Classic;
@@ -46,6 +47,11 @@ namespace OpenUtau.Core.Format {
                 return ProjectFormats.Svp;
             } else if (contents.Contains(svpVersion) || contents.Contains(svpdata)) {
                 return ProjectFormats.Svp;
+            } else if (string.Equals(Path.GetExtension(file), ".ustx", StringComparison.OrdinalIgnoreCase)
+                && File.ReadLines(file).Any(line => line.StartsWith(ustxMatchYaml, StringComparison.Ordinal))) {
+                // Serialized project comments can span many lines before the root version field.
+                // Require a root field rather than mistaking indented comment text for a header.
+                return ProjectFormats.Ustx;
             } else {
                 return ProjectFormats.Unknown;
             }
