@@ -165,10 +165,38 @@ namespace OpenUtau.Core {
                     PhonemizerFactory.Get(type);
                 }
             }
+            try {
+                Js.JsPhonemizerFactory.RegisterInstalled();
+            } catch (Exception e) {
+                Log.Error(e, "Failed to search JavaScript phonemizers.");
+            }
             PhonemizerFactory.BuildList();
             stopWatch.Stop();
             Log.Information($"Search all plugins: {stopWatch.Elapsed}");
         }
+
+        /// <summary>
+        /// Loads the JavaScript phonemizers of the installed packages again, and gives the tracks
+        /// using one a new instance, so edits to a script take effect without a restart.
+        /// A track whose phonemizer no longer loads keeps its old instance.
+        /// </summary>
+        private void ReloadJsPhonemizers() {
+            try {
+                Js.JsPhonemizerFactory.RegisterInstalled();
+            } catch (Exception e) {
+                Log.Error(e, "Failed to search JavaScript phonemizers.");
+            }
+            PhonemizerFactory.BuildList();
+            foreach (var track in Project.tracks) {
+                if (track.Phonemizer is Js.JsPhonemizer && PhonemizerFactory.Get(track.Phonemizer.Id) is PhonemizerFactory factory) {
+                    track.Phonemizer = factory.Create();
+                }
+            }
+            foreach (var part in Project.parts.OfType<UVoicePart>()) {
+                part.ResetOverridePhonemizers();
+            }
+        }
+
         private void SearchPluginInternal(string path, List<string> result) {
             if (Directory.EnumerateFiles(path, "plugin.txt", SearchOption.TopDirectoryOnly).Any()) {
                 return;
@@ -232,14 +260,15 @@ namespace OpenUtau.Core {
                 Log.Error(e, "Save backup failed.");
             }
         }
-
-        public void AutoSave() {
+        
+        /// <returns>Returns translatable key for progress bar, or empty string.</returns>
+        public string AutoSave() {
             if (Project == null) {
-                return;
+                return string.Empty;
             }
             if (undoQueue.LastOrDefault() == autosavedPoint) {
                 Log.Information("Autosave skipped.");
-                return;
+                return string.Empty;
             }
             try {
                 bool untitled = string.IsNullOrEmpty(Project.FilePath);
@@ -253,6 +282,11 @@ namespace OpenUtau.Core {
                     ? "Untitled"
                     : Path.GetFileNameWithoutExtension(Project.FilePath);
 
+                if (filename.EndsWith("-autosave")) {
+                    Log.Information("Editing autosave file, not autosaving.");
+                    return "errors.failed.autosave.isautosavefile";
+                }
+
                 string backup = Path.Join(dir, filename + "-autosave.ustx");
                 Log.Information($"Autosave {backup}.");
                 Format.Ustx.AutoSave(backup, Project);
@@ -260,7 +294,9 @@ namespace OpenUtau.Core {
                 autosavedPoint = undoQueue.LastOrDefault();
             } catch (Exception e) {
                 Log.Error(e, "Autosave failed.");
+                return string.Empty;
             }
+            return string.Empty;
         }
 
         // Every validate path: rebuild derived data, release unused singers,
@@ -279,7 +315,7 @@ namespace OpenUtau.Core {
                 return;
             }
             if (mainThread != Thread.CurrentThread) {
-                if (!(cmd is ProgressBarNotification)) {
+                if (!(cmd is ProgressBarNotification or PhraseRenderStateNotification or RebuildPhraseBlocksNotification)) {
                     Log.Warning($"{cmd} not on main thread");
                 }
                 PostOnUIThread(() => ExecuteCmd(cmd));
@@ -339,6 +375,9 @@ namespace OpenUtau.Core {
                 } else if (cmd is SingersChangedNotification) {
                     SingerManager.Inst.SearchAllSingers();
                     SingerManager.Inst.ReleaseSingersNotInUse(Project);
+                } else if (cmd is PackagesChangedNotification) {
+                    ReloadJsPhonemizers();
+                    ValidateAndRefresh();
                 } else if (cmd is ValidateProjectNotification) {
                     ValidateAndRefresh();
                 } else if (cmd is SingersRefreshedNotification || cmd is OtoChangedNotification) {

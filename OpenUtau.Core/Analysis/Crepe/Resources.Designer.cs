@@ -59,5 +59,15 @@ namespace OpenUtau.Core.Analysis.Crepe {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] tiny {
+            get {
+                object obj = ResourceManager.GetObject("tiny", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
     }
 }

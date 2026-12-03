@@ -59,5 +59,145 @@ namespace OpenUtau.Core.G2p.Data {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_arpabet {
+            get {
+                object obj = ResourceManager.GetObject("g2p-arpabet", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_arpabet_plus {
+            get {
+                object obj = ResourceManager.GetObject("g2p_arpabet_plus", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_de {
+            get {
+                object obj = ResourceManager.GetObject("g2p-de", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_de_marzipan {
+            get {
+                object obj = ResourceManager.GetObject("g2p-de-marzipan", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_es {
+            get {
+                object obj = ResourceManager.GetObject("g2p-es", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_fil {
+            get {
+                object obj = ResourceManager.GetObject("g2p-fil", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_fr {
+            get {
+                object obj = ResourceManager.GetObject("g2p-fr", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_fr_millefeuille {
+            get {
+                object obj = ResourceManager.GetObject("g2p-fr-millefeuille", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_it {
+            get {
+                object obj = ResourceManager.GetObject("g2p-it", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_ja_mono {
+            get {
+                object obj = ResourceManager.GetObject("g2p-ja-mono", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_ko {
+            get {
+                object obj = ResourceManager.GetObject("g2p-ko", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_pt {
+            get {
+                object obj = ResourceManager.GetObject("g2p-pt", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_ru {
+            get {
+                object obj = ResourceManager.GetObject("g2p-ru", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] g2p_uk {
+            get {
+                object obj = ResourceManager.GetObject("g2p-uk", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
     }
 }
