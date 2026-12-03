@@ -106,21 +106,23 @@
   <ItemGroup>
     <Compile Include="..\contracts\automation\v1\generated\*.cs" Link="Automation\Generated\%(Filename)%(Extension)" />
   </ItemGroup>
+  <!--
+    No <Generator> metadata on these resx files on purpose: their entries are ResXFileRef
+    binaries (zip/onnx), and the C# Dev Kit ResX generator in VS Code drops those and
+    rewrites the committed Designer.cs files as empty classes whenever a resx changes.
+    Update the Designer.cs files by hand when adding a resource.
+  -->
   <ItemGroup>
     <EmbeddedResource Update="Analysis\Crepe\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Classic\Data\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="G2p\Data\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Vogen\Data\VogenRes.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>VogenRes.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Js\Template\*" LogicalName="Js.Template.%(Filename)%(Extension)" />
